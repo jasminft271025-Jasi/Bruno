@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf9">
+  <title>Bruno’s Treat Catcher</title>
+  <meta name="description" content="A cozy little arcade game starring Bruno the Shih Tzu. Catch treats, dodge bath time, and find a birthday surprise.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bruno’s Treat Catcher">
+  <meta property="og:title" content="Bruno’s Treat Catcher">
+  <meta property="og:description" content="A cozy little arcade game starring Bruno the Shih Tzu. Catch treats, dodge bath time, and find a birthday surprise.">
+  <link rel="icon" href="./paw.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="paw-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 11c-2.2 0-3.3 1.8-4.7 3.2-1.6 1.4-3 2.4-2.7 4.2.3 2.1 2.7 2.8 4.4 2.1a7.4 7.4 0 0 1 6 0c1.7.7 4.1 0 4.4-2.1.3-1.8-1.1-2.8-2.7-4.2C15.3 12.8 14.2 11 12 11Z"/><ellipse fill="currentColor" cx="4.8" cy="9.3" rx="2.2" ry="3" transform="rotate(-24 4.8 9.3)"/><ellipse fill="currentColor" cx="9.5" cy="5.8" rx="2.25" ry="3.1" transform="rotate(-9 9.5 5.8)"/><ellipse fill="currentColor" cx="14.5" cy="5.8" rx="2.25" ry="3.1" transform="rotate(9 14.5 5.8)"/><ellipse fill="currentColor" cx="19.2" cy="9.3" rx="2.2" ry="3" transform="rotate(24 19.2 9.3)"/></symbol>
+    <symbol id="heart-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.7 3.9 13a5.2 5.2 0 0 1 7.4-7.3l.7.8.7-.8a5.2 5.2 0 0 1 7.4 7.3L12 20.7Z"/></symbol>
+    <symbol id="shield-mark" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.2 8.4 8 11 4.8-2.6 8-6 8-11V5l-8-3Z"/><path d="m8.5 11.5 2.3 2.4 4.7-4.8"/></symbol>
+    <symbol id="sound-mark" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m2.7-8.2a7 7 0 0 1 0 10.4"/></symbol>
+    <symbol id="mute-mark" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol>
+    <symbol id="sparkle-mark" viewBox="0 0 24 24"><path d="M12 2c.8 6 3.8 9 10 10-6.2 1-9.2 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z" fill="currentColor"/></symbol>
+    <symbol id="play-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6a1 1 0 0 0-1.5.9v11a1 1 0 0 0 1.5.9l8.8-5.5a1 1 0 0 0 0-1.8L8 5.6Z"/></symbol>
+    <symbol id="trophy-mark" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a3 3 0 0 0 4 3m8-5h4v2a3 3 0 0 1-4 3m-4 3v5m-4 1h8"/></symbol>
+    <symbol id="move-mark" viewBox="0 0 24 24"><path d="M4 12h16m-12-4-4 4 4 4m8-8 4 4-4 4"/></symbol>
+  </svg>
+  <div class="paper-paws" aria-hidden="true">
+    <svg><use href="#paw-mark"/></svg><svg><use href="#paw-mark"/></svg><svg><use href="#paw-mark"/></svg><svg><use href="#paw-mark"/></svg>
+  </div>
+  <main class="shell" data-screen="title">
+    <header class="masthead">
+      <div class="wordmark"><span class="mark"><svg aria-hidden="true"><use href="#paw-mark"/></svg></span><span>Bruno’s Arcade<small>THE GOOD DOG CLUB</small></span></div>
+      <div id="sound-home"><button type="button" class="sound" id="sound" aria-pressed="true" aria-label="Sound"><svg class="line-icon" aria-hidden="true"><use href="#sound-mark"/></svg><span>Sound on</span></button></div>
+      <span class="room-number" hidden><span></span> THE LIVING ROOM</span>
+    </header>
+    <section class="stage" id="stage" aria-label="Bruno’s Treat Catcher game">
+      <canvas class="room" id="room" aria-hidden="true"></canvas>
+      <canvas class="playfield" id="playfield" role="img" aria-label="Bruno waiting to catch treats"></canvas>
+      <div class="title" id="title">
+        <div class="title-copy">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#sparkle-mark"/></svg> A COZY LITTLE ARCADE GAME <svg aria-hidden="true"><use href="#sparkle-mark"/></svg></div>
+          <h1><span>Bruno’s</span><em>Treat Catcher</em></h1>
+          <p>A little game about a very good dog.</p>
+        </div>
+        <div class="title-actions">
+          <div class="outfit-picker" role="group" aria-label="Bruno’s outfit">
+            <button type="button" class="outfit-arrow" id="outfit-prev" aria-label="Previous outfit">&#8249;</button>
+            <button type="button" class="outfit-current" id="outfit-current" aria-label="Next outfit">
+              <span class="outfit-swatch" id="outfit-swatch" aria-hidden="true"></span>
+              <span class="outfit-label">
+                <small id="outfit-tag">Everyday</small>
+                <strong id="outfit-name">Classic Bruno</strong>
+              </span>
+            </button>
+            <button type="button" class="outfit-arrow" id="outfit-next" aria-label="Next outfit">&#8250;</button>
+          </div>
+          <button type="button" class="primary" id="play"><svg aria-hidden="true"><use href="#play-mark"/></svg>Play with Bruno</button>
+        </div>
+      </div>
+      <div class="hud" id="hud" hidden>
+        <div class="hearts hud-pill" id="hearts" aria-label="3 of 3 hearts"><svg aria-hidden="true"><use href="#heart-mark"/></svg><svg aria-hidden="true"><use href="#heart-mark"/></svg><svg aria-hidden="true"><use href="#heart-mark"/></svg></div>
+        <div class="points hud-pill"><span>SCORE</span><strong id="score">0</strong></div>
+        <div class="hud-right"><div class="combo hud-pill" id="combo" hidden></div><div id="sound-game"></div></div>
+      </div>
+      <div class="boosts" id="boosts" hidden>
+        <div class="boost zoom" id="zoom" hidden><svg aria-hidden="true"><use href="#sparkle-mark"/></svg> Zoomies!<span></span></div>
+        <div class="boost fever" id="fever" hidden><svg aria-hidden="true"><use href="#sparkle-mark"/></svg> Golden Fever!<span></span></div>
+        <div class="boost shield" id="shield" hidden><svg class="line-icon" aria-hidden="true"><use href="#shield-mark"/></svg> Paw Shield</div>
+      </div>
+      <div class="hint" id="hint" hidden><svg class="line-icon" aria-hidden="true"><use href="#move-mark"/></svg><span>Drag or move to guide Bruno</span></div>
+      <div class="overlay" id="overlay" hidden>
+        <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="dialog-heading" aria-describedby="dialog-copy">
+          <div class="card-seal" aria-hidden="true"><svg><use href="#paw-mark"/></svg></div>
+          <div class="eyebrow" id="dialog-kicker"></div>
+          <h2 id="dialog-heading"></h2>
+          <p id="dialog-copy"></p>
+          <div class="scorecard" id="scorecard" hidden>
+            <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+            <div><span><svg class="line-icon" aria-hidden="true"><use href="#trophy-mark"/></svg> BEST SCORE</span><strong id="best-score">0</strong></div>
+          </div>
+          <button type="button" class="primary" id="continue"><svg aria-hidden="true"><use href="#play-mark"/></svg><span>Keep Playing</span></button>
+          <button type="button" class="text-button" id="home" hidden>Back to title</button>
+        </section>
+      </div>
+      <canvas class="confetti" id="confetti" aria-hidden="true" hidden></canvas>
+      <span class="sr-only" id="announcement" aria-live="polite"></span>
+    </section>
+    <section class="legend" aria-label="How to play">
+      <div class="legend-item"><span class="legend-icon treats"><canvas width="96" height="96" data-item="biscuit" aria-hidden="true"></canvas></span><div><h2>Catch Treats</h2><p>Snacks, toys &amp; iced coffee</p></div></div>
+      <div class="legend-item"><span class="legend-icon gold"><canvas width="96" height="96" data-item="bone" aria-hidden="true"></canvas></span><div><h2>Golden Bone = Fever</h2><p>Five seconds of golden magic</p></div></div>
+      <div class="legend-item"><span class="legend-icon bath"><canvas width="96" height="96" data-item="sponge" aria-hidden="true"></canvas></span><div><h2>Dodge Bath Time!</h2><p>Keep those little paws dry</p></div></div>
+      <div class="legend-item"><span class="legend-icon cookie"><canvas width="96" height="96" data-item="cookie" aria-hidden="true"></canvas></span><div><h2>Heart Cookie</h2><p>Restores one heart</p></div></div>
+      <div class="legend-item"><span class="legend-icon shield"><canvas width="96" height="96" data-item="shield" aria-hidden="true"></canvas></span><div><h2>Paw Shield</h2><p>Blocks one hazard</p></div></div>
+    </section>
+    <footer><span></span>Made with <svg aria-hidden="true"><use href="#heart-mark"/></svg> for Bruno’s favorite human.<span></span></footer>
+  </main>
+  <noscript>Turn on JavaScript to play with Bruno.</noscript>
+</body>
+</html>
